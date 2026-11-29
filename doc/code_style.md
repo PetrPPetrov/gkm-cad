@@ -23,6 +23,8 @@ We use C++ 17.
   ```int i = 1; // Comment text```
 * Use *unsigned* keyword instead of *unsigned int*.
 * For pointer and reference types use _type_name* var_name_ or _type_name& var_name_ scheme.
+* Use *std::* namespace prefix from all items in the standard C++ library.
+* Use *std::* prefix for standard types, such as *std::size_t*, *std::ptrdiff_t*, *std::uint32_t*, *std::uint64_t* and others.
 
 ## Conventions of file inclusions
 The file inclusions should be organized in fhe following order:
@@ -34,16 +36,11 @@ The file inclusions should be organized in fhe following order:
 * Namespace names should be in *PascalCase* naming convention.
   Prefer names in singular form rather than plural names.
   For instance, use *Network::Container* instead of *Network::Containers*.
-* Interface names should be in *PascalCase* naming convention starting with capital *I* letter.
-  For instance, *IMemoryBuffer*.
-* Interface methods should use *camelCase* naming convention.
 * Classes and structures should use *PascalCase* naming convention.
 * Class and structure methods should use *camelCase* naming convention.
 * Arguments for methods, interface methods, functions, constructors and destructors should use *snake_case* naming convention.
 * Local variables should use *snake_case* naming convention.
-* Class and structure fields should use *snake_case* naming convention starting without any prefix.
-  For instance, *buffer*. If field name conflicts with argument name then add *'_'* suffix to the argument name,
-  for instance, *buffer_*.
+* Class and structure fields should use *snake_case* naming convention starting with *m_* prefix. For instance, *m_buffer*.
 * Template parameters should use *PascalCase* naming convention. For instance, *Vector*.
 * Standalone functions should use *camelCase* naming convention.
 * Enumerators should use *PascalCase* naming convention with *E* prefix.
@@ -51,9 +48,12 @@ The file inclusions should be organized in fhe following order:
 * Constants could be declared inside structures, classes or namespaces. They should use *MACROS_CASE* naming convention.
 * Macros should be used where they are really needed. They should use *MACROS_CASE* naming convention.
 * Typedefs should use *PascalCase* naming convention.
+* Arguments and local variables use *snake_case*, methods use *camelCase*.
+  This is intentional: in signatures, "actions" (methods) and "data" (arguments) are visually distinguished.
 
 ## Coding recommendations
 * The C++ "const" specifier should be used where it is possible.
+* The C++ "noexcept" specifier should be used where it is possible.
 * The C++ "override" and "final" specifiers should be used where it is possible.
 * The C-style type casting is prohibited, instead use C++ style type casting, for instance, ```static_cast<>``` or other.
 * Code should be exception safety as much as possible. We should satisfy at least *basic* guarantee.
@@ -65,6 +65,8 @@ The file inclusions should be organized in fhe following order:
 * We should allow running our code in parallel environment where it is possible.
 * Don't use global variables where it is possible.
   Use *g_* prefix for global variables.
+* Don't use static variables where it is possible.
+  Use *s_* prefix for static variables.
 
 ## Glossary
 * *PascalCase* naming convention.
