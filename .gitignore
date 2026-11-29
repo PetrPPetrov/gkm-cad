@@ -1,3 +1,4 @@
 /.vscode/
 /build/
 /bin/
+/include/gkm_cad/version.h

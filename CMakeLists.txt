@@ -1,9 +1,9 @@
-# Copyright 2025 Petr Petrov. All rights reserved.
+# Copyright 2026 Petr Petrov. All rights reserved.
 # License: https://github.com/PetrPPetrov/gkm-cad/blob/main/LICENSE
 
-project(gkm-cad)
+cmake_minimum_required(VERSION 3.14)
 
-cmake_minimum_required(VERSION 3.20)
+project(gkm_cad VERSION 0.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_LIST_DIR}/bin)
@@ -23,13 +23,35 @@ set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY_MINSIZEREL ${CMAKE_ARCHIVE_OUTPUT_DIRECTORY})
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY_MINSIZEREL ${CMAKE_LIBRARY_OUTPUT_DIRECTORY})
 set(RUN_AREA_DIR ${CMAKE_CURRENT_LIST_DIR}/run_area)
 
+include(FetchContent)
+FetchContent_Declare(
+  doctest
+  GIT_REPOSITORY https://github.com/doctest/doctest.git
+  GIT_TAG v2.5.3
+)
+FetchContent_MakeAvailable(doctest)
+
+configure_file(
+${CMAKE_CURRENT_SOURCE_DIR}/include/gkm_cad/version.h.in
+${CMAKE_CURRENT_SOURCE_DIR}/include/gkm_cad/version.h
+@ONLY
+)
+
 include_directories(
 ${PROJECT_SOURCE_DIR}/include
 ${PROJECT_SOURCE_DIR}/src
 )
 
-add_executable(gkm-cad
-${PROJECT_SOURCE_DIR}/src/main.cpp
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+    add_compile_options(--coverage)
+    add_link_options(--coverage)
+endif()
+
+add_library(gkm_cad SHARED
+${PROJECT_SOURCE_DIR}/src/version.cpp
 )
 
-set_target_properties(${PROJECT_NAME} PROPERTIES VS_DEBUGGER_WORKING_DIRECTORY ${RUN_AREA_DIR})
+set_target_properties(gkm_cad PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
+
+enable_testing()
+add_subdirectory(tests)

@@ -1,0 +1,113 @@
+// Copyright 2026 Petr Petrov. All rights reserved.
+// License: https://github.com/PetrPPetrov/gkm-local/blob/main/LICENSE
+
+#include <doctest/doctest.h>
+#include "gkm_cad/vec4.h"
+
+using GkmCad::Vec4;
+
+TEST_CASE("Vec4: default constructor initializes all components") {
+    Vec4 v;
+    CHECK(v.x() == doctest::Approx(0.0));
+    CHECK(v.y() == doctest::Approx(0.0));
+    CHECK(v.z() == doctest::Approx(0.0));
+    CHECK(v.w() == doctest::Approx(1.0));
+}
+
+TEST_CASE("Vec4: constructor initializes all components") {
+    Vec4 v(1.0, 2.0, 3.0, 4.0);
+    CHECK(v.x() == doctest::Approx(1.0));
+    CHECK(v.y() == doctest::Approx(2.0));
+    CHECK(v.z() == doctest::Approx(3.0));
+    CHECK(v.w() == doctest::Approx(4.0));
+}
+
+TEST_CASE("Vec4: constant accessors") {
+    const Vec4 v(1.0, 2.0, 3.0, 4.0);
+    CHECK(v.x() == doctest::Approx(1.0));
+    CHECK(v.y() == doctest::Approx(2.0));
+    CHECK(v.z() == doctest::Approx(3.0));
+    CHECK(v.w() == doctest::Approx(4.0));
+}
+
+TEST_CASE("Vec4: non-constant accessors") {
+    Vec4 v(1.0, 2.0, 3.0, 4.0);
+    CHECK(v.x() == doctest::Approx(1.0));
+    CHECK(v.y() == doctest::Approx(2.0));
+    CHECK(v.z() == doctest::Approx(3.0));
+    CHECK(v.w() == doctest::Approx(4.0));
+    v.x() += 1.0;
+    v.y() += 2.0;
+    v.z() += 3.0;
+    v.w() += 4.0;
+    CHECK(v.x() == doctest::Approx(2.0));
+    CHECK(v.y() == doctest::Approx(4.0));
+    CHECK(v.z() == doctest::Approx(6.0));
+    CHECK(v.w() == doctest::Approx(8.0));
+}
+
+TEST_CASE("Vec4: stand-alone constant accessors") {
+    const Vec4 v(1.0, 2.0, 3.0, 4.0);
+    CHECK(x(v) == doctest::Approx(1.0));
+    CHECK(y(v) == doctest::Approx(2.0));
+    CHECK(z(v) == doctest::Approx(3.0));
+    CHECK(w(v) == doctest::Approx(4.0));
+}
+
+TEST_CASE("Vec4: non-constant stand-alone accessors") {
+    Vec4 v(1.0, 2.0, 3.0, 4.0);
+    CHECK(x(v) == doctest::Approx(1.0));
+    CHECK(y(v) == doctest::Approx(2.0));
+    CHECK(z(v) == doctest::Approx(3.0));
+    CHECK(w(v) == doctest::Approx(4.0));
+    x(v) += 1.0;
+    y(v) += 2.0;
+    z(v) += 3.0;
+    w(v) += 4.0;
+    CHECK(x(v) == doctest::Approx(2.0));
+    CHECK(y(v) == doctest::Approx(4.0));
+    CHECK(z(v) == doctest::Approx(6.0));
+    CHECK(w(v) == doctest::Approx(8.0));
+}
+
+TEST_CASE("Vec4: operator+ adds component-wise") {
+    Vec4 a(1.0, 2.0, 3.0, 4.0);
+    Vec4 b(10.0, 20.0, 30.0, 40.0);
+    Vec4 c = a + b;
+    CHECK(c.x() == doctest::Approx(11.0));
+    CHECK(c.y() == doctest::Approx(22.0));
+    CHECK(c.z() == doctest::Approx(33.0));
+    CHECK(c.w() == doctest::Approx(44.0));
+}
+
+TEST_CASE("Vec4: operator- subs component-wise") {
+    Vec4 a(10.0, 20.0, 30.0, 40.0);
+    Vec4 b(5.0, 2.0, 3.0, 4.0);
+    Vec4 c = a - b;
+    CHECK(c.x() == doctest::Approx(5.0));
+    CHECK(c.y() == doctest::Approx(18.0));
+    CHECK(c.z() == doctest::Approx(27.0));
+    CHECK(c.w() == doctest::Approx(36.0));
+}
+
+TEST_CASE("Vec4: operator+= modifies left operand in place") {
+    Vec4 a(1.0, 2.0, 3.0, 4.0);
+    Vec4 b(10.0, 20.0, 30.0, 40.0);
+    Vec4& result = (a += b);
+    CHECK(&result == &a);
+    CHECK(a.x() == doctest::Approx(11.0));
+    CHECK(a.y() == doctest::Approx(22.0));
+    CHECK(a.z() == doctest::Approx(33.0));
+    CHECK(a.w() == doctest::Approx(44.0));
+}
+
+TEST_CASE("Vec4: operator-= modifies left operand in place") {
+    Vec4 a(11.0, 12.0, 13.0, 14.0);
+    Vec4 b(1.0, 2.0, 3.0, 4.0);
+    Vec4& result = (a -= b);
+    CHECK(&result == &a);
+    CHECK(a.x() == doctest::Approx(10.0));
+    CHECK(a.y() == doctest::Approx(10.0));
+    CHECK(a.z() == doctest::Approx(10.0));
+    CHECK(a.w() == doctest::Approx(10.0));
+}

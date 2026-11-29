@@ -1,0 +1,16 @@
+// Copyright 2026 Petr Petrov. All rights reserved.
+// License: https://github.com/PetrPPetrov/gkm-local/blob/main/LICENSE
+
+#pragma once
+
+namespace GkmCad {
+
+inline constexpr int MAJOR_VERSION = @PROJECT_VERSION_MAJOR@;
+inline constexpr int MINOR_VERSION = @PROJECT_VERSION_MINOR@;
+inline constexpr int PATCH_VERSION = @PROJECT_VERSION_PATCH@;
+
+int getMajorVersion();
+int getMinorVersion();
+int getPatchVersion();
+
+}
