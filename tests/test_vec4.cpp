@@ -111,3 +111,48 @@ TEST_CASE("Vec4: operator-= modifies left operand in place") {
     CHECK(a.z() == doctest::Approx(10.0));
     CHECK(a.w() == doctest::Approx(10.0));
 }
+
+TEST_CASE("Vec4: dotProduct is commutative") {
+    Vec4 a(1.0, 2.0, 3.0, 4.0);
+    Vec4 b(5.0, 6.0, 7.0, 8.0);
+    CHECK(dotProduct(a, b) == doctest::Approx(dotProduct(b, a)));
+}
+
+TEST_CASE("Vec4: dotProduct is distributive over addition") {
+    Vec4 a(1.0, 2.0, 3.0, 4.0);
+    Vec4 b(5.0, 6.0, 7.0, 8.0);
+    Vec4 c(9.0, 10.0, 11.0, 12.0);
+    CHECK(dotProduct(a, b + c) == doctest::Approx(dotProduct(a, b) + dotProduct(a, c)));
+}
+
+TEST_CASE("Vec4: dotProduct of vector with itself equals squared length") {
+    Vec4 v(3.0, 4.0, 0.0, 0.0);
+    CHECK(dotProduct(v, v) == doctest::Approx(25.0));
+}
+
+TEST_CASE("Vec4: dotProduct of orthogonal vectors is zero") {
+    Vec4 a(1.0, 0.0, 0.0, 0.0);
+    Vec4 b(0.0, 1.0, 0.0, 0.0);
+    CHECK(dotProduct(a, b) == doctest::Approx(0.0));
+
+    Vec4 c(1.0, 2.0, 3.0, 4.0);
+    Vec4 d(4.0, -3.0, 2.0, -1.0);
+    CHECK(dotProduct(c, d) == doctest::Approx(0.0));
+}
+
+TEST_CASE("Vec4: dotProduct of orthogonal vectors is zero") {
+    Vec4 a(1.0, 0.0, 0.0, 0.0);
+    Vec4 b(0.0, 1.0, 0.0, 0.0);
+    CHECK(dotProduct(a, b) == doctest::Approx(0.0));
+
+    Vec4 c(1.0, 2.0, 3.0, 4.0);
+    Vec4 d(4.0, -3.0, 2.0, -1.0);
+    CHECK(dotProduct(c, d) == doctest::Approx(0.0));
+}
+
+TEST_CASE("Vec4: dotProduct with negative components") {
+    Vec4 a(1.0, -2.0, 3.0, -4.0);
+    Vec4 b(-1.0, 2.0, -3.0, 4.0);
+
+    CHECK(dotProduct(a, b) == doctest::Approx(-30.0));
+}

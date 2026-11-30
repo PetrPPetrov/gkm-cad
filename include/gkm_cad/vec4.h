@@ -76,6 +76,10 @@ inline Vec4 operator-(const Vec4& a, const Vec4& b) noexcept {
     );
 }
 
+inline double dotProduct(const Vec4& a, const Vec4& b) noexcept {
+    return x(a) * x(b) + y(a) * y(b) + z(a) * z(b) + w(a) * w(b);
+}
+
 inline Vec4& Vec4::operator+=(const Vec4& other) noexcept {
     x() += other.x();
     y() += other.y();
