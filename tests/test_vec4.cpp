@@ -156,3 +156,58 @@ TEST_CASE("Vec4: dotProduct with negative components") {
 
     CHECK(dotProduct(a, b) == doctest::Approx(-30.0));
 }
+
+TEST_CASE("Vec4: crossProduct of basis vectors") {
+    Vec4 i(1.0, 0.0, 0.0, 0.0);
+    Vec4 j(0.0, 1.0, 0.0, 0.0);
+    Vec4 k(0.0, 0.0, 1.0, 0.0);
+
+    Vec4 ij = crossProduct(i, j);
+    CHECK(ij.x() == doctest::Approx(0.0));
+    CHECK(ij.y() == doctest::Approx(0.0));
+    CHECK(ij.z() == doctest::Approx(1.0));
+    CHECK(ij.w() == doctest::Approx(0.0)); // w = 0
+
+    // j × k = i
+    Vec4 jk = crossProduct(j, k);
+    CHECK(jk.x() == doctest::Approx(1.0));
+    CHECK(jk.y() == doctest::Approx(0.0));
+    CHECK(jk.z() == doctest::Approx(0.0));
+}
+
+TEST_CASE("Vec4: crossProduct is anti-commutative") {
+    Vec4 a(1.0, 2.0, 3.0, 0.0);
+    Vec4 b(4.0, 5.0, 6.0, 0.0);
+    Vec4 ab = crossProduct(a, b);
+    Vec4 ba = crossProduct(b, a);
+
+    CHECK(ab.x() == doctest::Approx(-ba.x()));
+    CHECK(ab.y() == doctest::Approx(-ba.y()));
+    CHECK(ab.z() == doctest::Approx(-ba.z()));
+}
+
+TEST_CASE("Vec4: crossProduct result is orthogonal to inputs") {
+    Vec4 a(1.0, 2.0, 3.0, 0.0);
+    Vec4 b(4.0, 5.0, 6.0, 0.0);
+    Vec4 c = crossProduct(a, b);
+
+    CHECK(dotProduct(c, a) == doctest::Approx(0.0));
+    CHECK(dotProduct(c, b) == doctest::Approx(0.0));
+}
+
+TEST_CASE("Vec4: crossProduct of parallel vectors is zero") {
+    Vec4 a(1.0, 2.0, 3.0, 0.0);
+    Vec4 b(2.0, 4.0, 6.0, 0.0); // b = 2 * a
+    Vec4 c = crossProduct(a, b);
+
+    CHECK(c.x() == doctest::Approx(0.0));
+    CHECK(c.y() == doctest::Approx(0.0));
+    CHECK(c.z() == doctest::Approx(0.0));
+}
+
+TEST_CASE("Vec4: crossProduct always sets w to zero") {
+    Vec4 a(1.0, 2.0, 3.0, 5.0); // w = 5
+    Vec4 b(4.0, 5.0, 6.0, 7.0); // w = 7
+    Vec4 c = crossProduct(a, b);
+    CHECK(c.w() == doctest::Approx(0.0));
+}
