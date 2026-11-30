@@ -116,5 +116,5 @@ TEST_CASE("Vec2: dotProduct with negative components") {
     Vec2 a(1.0, -2.0);
     Vec2 b(-1.0, 2.0);
 
-    CHECK(dotProduct(a, b) == doctest::Approx(-4.0));
+    CHECK(dotProduct(a, b) == doctest::Approx(-5.0));
 }
