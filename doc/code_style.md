@@ -4,7 +4,7 @@
 We use C++ 17.
 
 ## File names
-* Source code should be stored in files either with *.cpp* or *.h* extensions.
+* Source code should be stored in files either with *.cpp*, *.h* or *.hpp* extensions.
   File names should use *snake_case* naming convention.
 * Each namespace should use its own folder. Folder name should be the same as namespace name, except different naming convention.
   Folders could be nested in the same way as namespaces.
