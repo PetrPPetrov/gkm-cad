@@ -5,7 +5,7 @@ add_executable(gkm_tests
 ${PROJECT_SOURCE_DIR}/tests/test_main.cpp
 ${PROJECT_SOURCE_DIR}/tests/test_vec4.cpp
 ${PROJECT_SOURCE_DIR}/tests/test_vec2.cpp
-${PROJECT_SOURCE_DIR}/tests/test_vertex_arena.cpp
+${PROJECT_SOURCE_DIR}/tests/topology/test_vertex_arena.cpp
 )
 
 target_link_libraries(gkm_tests PRIVATE gkm_cad doctest::doctest)

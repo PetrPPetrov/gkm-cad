@@ -5,7 +5,7 @@
 #include <gkm_cad/vec2.h>
 #include <gkm_cad/vec4.h>
 #include <gkm_cad/version.h>
-#include <gkm_cad/vertex_arena.h>
+#include <gkm_cad/topology/vertex_arena.h>
 
 int GkmCad::getMajorVersion() {
     return MAJOR_VERSION;

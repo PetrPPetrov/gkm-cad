@@ -8,7 +8,9 @@
 #include <gkm_cad/index.h>
 #include <gkm_cad/vec4.h>
 
-namespace GkmCad {
+namespace GkmCad { namespace Topology {
+
+enum class VertexId : Index {};
 
 class VertexArena {
     std::vector<Vec4> m_data;
@@ -48,4 +50,4 @@ public:
     }
 };
 
-}
+}}

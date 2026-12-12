@@ -11,6 +11,4 @@ namespace GkmCad {
 using Index = std::uint32_t;
 constexpr Index INVALID_INDEX = std::numeric_limits<Index>::max();
 
-enum class VertexId : Index {};
-
 }

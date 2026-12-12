@@ -3,9 +3,10 @@
 
 #include <doctest/doctest.h>
 #include <gkm_cad/index.h>
-#include <gkm_cad/vertex_arena.h>
+#include <gkm_cad/topology/vertex_arena.h>
 
 using namespace GkmCad;
+using namespace GkmCad::Topology;
 
 TEST_CASE("VertexArena: initial state is empty") {
     VertexArena arena;
