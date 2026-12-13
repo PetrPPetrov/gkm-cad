@@ -2,6 +2,7 @@
 // License: https://github.com/PetrPPetrov/gkm-local/blob/main/LICENSE
 
 #include <gkm_cad/index.h>
+#include <gkm_cad/range.h>
 #include <gkm_cad/vec2.h>
 #include <gkm_cad/vec4.h>
 #include <gkm_cad/version.h>
